@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark/Light Theme Todo App</title>
+    <style>
+        /* CSS Variables for Themes */
+        :root {
+            /* Light Theme (Default) */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-card: #d4c7c7;
+            --text-primary: #212529;
+            --text-secondary: #6c757d;
+            --border-color: #dee2e6;
+            --primary-color: #0d6efd;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --btn-hover: #0056b3;
+        }
+
+        /* Dark Theme */
+        [data-theme="dark"] {
+            --bg-primary: #121212;
+            --bg-secondary: #1e1e1e;
+            --bg-card: #1e1e1e;
+            --text-primary: #f8f9fa;
+            --text-secondary: #adb5bd;
+            --border-color: #495057;
+            --primary-color: #0d6efd;
+            --shadow: rgba(0, 0, 0, 0.3);
+            --btn-hover: #339af0;
+        }
+
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background: var(--btn-hover);
+            transform: translateY(-2px);
+        }
+
+        .icon {
+            font-size: 18px;
+        }
+
+        /* Todo Container */
+        .todo-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        @media (min-width: 768px) {
+            .todo-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* Todo Form */
+        .todo-form {
+            background: var(--bg-card);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 16px;
+            transition: border 0.3s ease;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.25);
+        }
+
+        .btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background: var(--btn-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px var(--shadow);
+        }
+
+        /* Todo List */
+        .todo-list {
+            background: var(--bg-card);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .todo-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .todo-count {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .todo-items {
+            list-style: none;
+        }
+
+        .todo-item {
+            background: var(--bg-primary);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid var(--primary-color);
+            transition: all 0.3s ease;
+        }
+
+        .todo-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 2px 4px var(--shadow);
+        }
+
+        .todo-item.completed {
+            opacity: 0.7;
+            border-left-color: #28a745;
+        }
+
+        .todo-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .todo-description {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .todo-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .todo-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .action-btn {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .complete-btn {
+            background: #28a745;
+            color: white;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+        }
+
+        /* Priority Badges */
+        .priority-high {
+            border-left-color: #dc3545;
+        }
+
+        .priority-medium {
+            border-left-color: #ffc107;
+            color: #ffc107;
+        }
+
+        .priority-low {
+            border-left-color: #28a745;
+        }
+
+        .priority-badge {
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: 500;
+        }
+
+        .high-badge {
+            background: #dc3545;
+            color: white;
+        }
+
+        .medium-badge {
+            background: #ffc107;
+            color: #000;
+        }
+
+        .low-badge {
+            background: #28a745;
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+        }
+
+        .empty-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">📝 TodoMaster</div>
+            <button class="theme-toggle" id="themeToggle">
+                <span class="icon">🌙</span>
+                <span class="text">Dark Mode</span>
+            </button>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <div class="todo-container">
+                <!-- Todo Form -->
+                <section class="todo-form">
+                    <h2>Add New Task</h2>
+                    <form id="todoForm">
+                        <div class="form-group">
+                            <label for="title">Title *</label>
+                            <input type="text" id="title" placeholder="Enter task title" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">Description</label>
+                            <textarea id="description" rows="3" placeholder="Enter task description"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="priority">Priority</label>
+                            <select id="priority">
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <input type="text" id="category" placeholder="Work, Personal, Shopping...">
+                        </div>
+
+                        <button type="submit" class="btn">Add Task</button>
+                    </form>
+                </section>
+
+                <!-- Todo List -->
+                <section class="todo-list">
+                    <div class="todo-header">
+                        <h2>Your Tasks</h2>
+                        <div class="todo-count" id="taskCount">0 tasks</div>
+                    </div>
+
+                    <ul class="todo-items" id="todoItems">
+                        <!-- Tasks will be added here -->
+                        <div class="empty-state">
+                            <div class="empty-icon">📋</div>
+                            <h3>No tasks yet</h3>
+                            <p>Add your first task using the form on the left</p>
+                        </div>
+                    </ul>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <p>© 2024 TodoMaster • Keep your tasks organized</p>
+        </footer>
+    </div>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('.icon');
+        const themeText = themeToggle.querySelector('.text');
+
+        // Check saved theme or system preference
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            themeIcon.textContent = '☀️';
+            themeText.textContent = 'Light Mode';
+        } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+            themeIcon.textContent = '🌙';
+            themeText.textContent = 'Dark Mode';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+
+            if (currentTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'light');
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'Dark Mode';
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Light Mode';
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+
+
+
+
+        // Todo App Functionality
+        let todos = JSON.parse(localStorage.getItem('todos')) || [];
+
+        const todoForm = document.getElementById('todoForm');
+        const todoItems = document.getElementById('todoItems');
+        const taskCount = document.getElementById('taskCount');
+
+        function updateTaskCount() {
+            const total = todos.length;
+            const completed = todos.filter(todo => todo.completed).length;
+            taskCount.textContent = `${completed}/${total} completed`;
+        }
+
+        function saveTodos() {
+            localStorage.setItem('todos', JSON.stringify(todos));
+            updateTaskCount();
+        }
+
+        function getPriorityBadge(priority) {
+            const badges = {
+                high: '<span class="priority-badge high-badge">High</span>',
+                medium: '<span class="priority-badge medium-badge">Medium</span>',
+                low: '<span class="priority-badge low-badge">Low</span>'
+            };
+            return badges[priority] || '';
+        }
+
+        function renderTodos() {
+            if (todos.length === 0) {
+                todoItems.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">📋</div>
+                        <h3>No tasks yet</h3>
+                        <p>Add your first task using the form on the left</p>
+                    </div>
+                `;
+                return;
+            }
+
+            todoItems.innerHTML = todos.map((todo, index) => `
+                <li class="todo-item ${todo.completed ? 'completed' : ''} priority-${todo.priority}">
+                    <div class="todo-title">
+                        <input type="checkbox" ${todo.completed ? 'checked' : ''} 
+                               onchange="toggleTodo(${index})">
+                        ${todo.title}
+                        ${getPriorityBadge(todo.priority)}
+                    </div>
+                    ${todo.description ? `<div class="todo-description">${todo.description}</div>` : ''}
+                    <div class="todo-meta">
+                        <span>${todo.category || 'No category'}</span>
+                        <span>${new Date(todo.date).toLocaleDateString()}</span>
+                    </div>
+                    <div class="todo-actions">
+                        <button class="action-btn complete-btn" onclick="toggleTodo(${index})">
+                            ${todo.completed ? 'Undo' : 'Complete'}
+                        </button>
+                        <button class="action-btn delete-btn" onclick="deleteTodo(${index})">
+                            Delete
+                        </button>
+                    </div>
+                </li>
+            `).join('');
+        }
+
+        function addTodo(title, description, priority, category) {
+            const todo = {
+                id: Date.now(),
+                title,
+                description,
+                priority: priority || 'low',
+                category: category || '',
+                completed: false,
+                date: new Date().toISOString()
+            };
+
+            todos.unshift(todo);
+            saveTodos();
+            renderTodos();
+        }
+
+        function toggleTodo(index) {
+            todos[index].completed = !todos[index].completed;
+            saveTodos();
+            renderTodos();
+        }
+
+        function deleteTodo(index) {
+            if (confirm('Are you sure you want to delete this task?')) {
+                todos.splice(index, 1);
+                saveTodos();
+                renderTodos();
+            }
+        }
+
+        // Form Submission
+        todoForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const title = document.getElementById('title').value.trim();
+            const description = document.getElementById('description').value.trim();
+            const priority = document.getElementById('priority').value;
+            const category = document.getElementById('category').value.trim();
+
+            if (!title) {
+                alert('Please enter a task title');
+                return;
+            }
+
+            addTodo(title, description, priority, category);
+
+            // Reset form
+            todoForm.reset();
+            document.getElementById('title').focus();
+        });
+
+        // Initialize
+        updateTaskCount();
+        renderTodos();
+    </script>
+</body>
+
+</html>

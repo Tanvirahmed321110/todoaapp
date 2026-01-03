@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark and LIght</title>
+
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            --bg-primary: #061E29;
+            --bg-secondary: #072736;
+            --header-bg: #18495f;
+            --card-bg: #2e2d2d;
+            --border-primary: #0d6dfd8c;
+            --border-secondary: #062736;
+            --text-primary: #f8f9fa;
+            --text-secondary: #adb5bd;
+            --hover-color: #085edf;
+            --shadow: rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            padding: 0;
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            background-color: transparent;
+            cursor: pointer;
+            transition: .2s ease;
+            font-weight: 600;
+            letter-spacing: .2px;
+            box-shadow: var(--shadow);
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            background-color: var(--hover-color);
+        }
+
+        .btn:active {
+            transform: scale(1.05) translateY(2px);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--text-primary);
+        }
+
+        input {
+            padding: 10px 12px;
+            border-radius: 22px;
+            background-color: var(--bg-primary);
+            border: none;
+            outline: none;
+            border: 1px solid var(--border-primary);
+            color: var(--text-primary);
+        }
+
+        input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        header {
+            padding: 12px 0;
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-primary);
+        }
+
+        .head-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .container {
+            width: 80%;
+            margin: 0 auto;
+        }
+
+        .items {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-top: 24px;
+        }
+
+        .items .card {
+            padding: 16px;
+            border-radius: 12px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-secondary);
+            position: relative;
+        }
+
+        .items .card .ribbon {
+            position: absolute;
+            right: 12px;
+            top: 12px;
+            font-size: 12px;
+            background-color: var(--hover-color);
+            padding: 3px 6px;
+            border-radius: 4px;
+            letter-spacing: .4px;
+            color: var(--text-primary);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="head-wrap">
+                <h2 class="left">LOGO</h2>
+                <div class="search"><input type="text" placeholder="Search Here"></div>
+                <div class="right">
+                    <button class="theme-toggle btn btn-primary">Light</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="items">
+
+                <!-- single card -->
+                <div class="card">
+                    <div class="ribbon">offer</div>
+                    <h3 class="title">Title Show Here</h3>
+                    <p class="desc" style="margin-top: 12px;">Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                        Eligendi dolor voluptatum
+                        voluptatem?</p>
+                    <button style="margin-top: 20px;" class="primary-btn btn btn-primary">Action</button>
+                </div>
+                <!-- single card -->
+                <div class="card">
+                    <div class="ribbon">offer</div>
+                    <h3 class="title">Title Show Here</h3>
+                    <p class="desc" style="margin-top: 12px;">Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                        Eligendi dolor voluptatum
+                        voluptatem?</p>
+                    <button style="margin-top: 20px;" class="primary-btn btn btn-primary">Action</button>
+                </div>
+                <!-- single card -->
+                <div class="card">
+                    <div class="ribbon">offer</div>
+                    <h3 class="title">Title Show Here</h3>
+                    <p class="desc" style="margin-top: 12px;">Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                        Eligendi dolor voluptatum
+                        voluptatem?</p>
+                    <button style="margin-top: 20px;" class="primary-btn btn btn-primary">Action</button>
+                </div>
+                <!-- single card -->
+                <div class="card">
+                    <div class="ribbon">offer</div>
+                    <h3 class="title">Title Show Here</h3>
+                    <p class="desc" style="margin-top: 12px;">Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                        Eligendi dolor voluptatum
+                        voluptatem?</p>
+                    <button style="margin-top: 20px;" class="primary-btn btn btn-primary">Action</button>
+                </div>
+                <!-- single card -->
+                <div class="card">
+                    <div class="ribbon">offer</div>
+                    <h3 class="title">Title Show Here</h3>
+                    <p class="desc" style="margin-top: 12px;">Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                        Eligendi dolor voluptatum
+                        voluptatem?</p>
+                    <button style="margin-top: 20px;" class="primary-btn btn btn-primary">Action</button>
+                </div>
+                <!-- single card -->
+                <div class="card">
+                    <div class="ribbon">offer</div>
+                    <h3 class="title">Title Show Here</h3>
+                    <p class="desc" style="margin-top: 12px;">Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                        Eligendi dolor voluptatum
+                        voluptatem?</p>
+                    <button style="margin-top: 20px;" class="primary-btn btn btn-primary">Action</button>
+                </div>
+                <!-- single card -->
+                <div class="card">
+                    <div class="ribbon">offer</div>
+                    <h3 class="title">Title Show Here</h3>
+                    <p class="desc" style="margin-top: 12px;">Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                        Eligendi dolor voluptatum
+                        voluptatem?</p>
+                    <button style="margin-top: 20px;" class="primary-btn btn btn-primary">Action</button>
+                </div>
+                <!-- single card -->
+                <div class="card">
+                    <div class="ribbon">offer</div>
+                    <h3 class="title">Title Show Here</h3>
+                    <p class="desc" style="margin-top: 12px;">Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                        Eligendi dolor voluptatum
+                        voluptatem?</p>
+                    <button style="margin-top: 20px;" class="primary-btn btn btn-primary">Action</button>
+                </div>
+                <!-- single card -->
+                <div class="card">
+                    <div class="ribbon">offer</div>
+                    <h3 class="title">Title Show Here</h3>
+                    <p class="desc" style="margin-top: 12px;">Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                        Eligendi dolor voluptatum
+                        voluptatem?</p>
+                    <button style="margin-top: 20px;" class="primary-btn btn btn-primary">Action</button>
+                </div>
+                <!-- single card -->
+                <div class="card">
+                    <div class="ribbon">offer</div>
+                    <h3 class="title">Title Show Here</h3>
+                    <p class="desc" style="margin-top: 12px;">Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                        Eligendi dolor voluptatum
+                        voluptatem?</p>
+                    <button style="margin-top: 20px;" class="primary-btn btn btn-primary">Action</button>
+                </div>
+                <!-- single card -->
+                <div class="card">
+                    <div class="ribbon">offer</div>
+                    <h3 class="title">Title Show Here</h3>
+                    <p class="desc" style="margin-top: 12px;">Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                        Eligendi dolor voluptatum
+                        voluptatem?</p>
+                    <button style="margin-top: 20px;" class="primary-btn btn btn-primary">Action</button>
+                </div>
+                <!-- single card -->
+                <div class="card">
+                    <div class="ribbon">offer</div>
+                    <h3 class="title">Title Show Here</h3>
+                    <p class="desc" style="margin-top: 12px;">Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                        Eligendi dolor voluptatum
+                        voluptatem?</p>
+                    <button style="margin-top: 20px;" class="primary-btn btn btn-primary">Action</button>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>
