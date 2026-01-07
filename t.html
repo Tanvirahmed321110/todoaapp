@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme Toggle</title>
+
+    <style>
+        :root {
+            --primary-color: red;
+            --secondary-color: blue;
+            --bg-primary: #000;
+            --bg-secondary: #222;
+            --text-primary: #fff;
+            --text-secondary: #ccc;
+            --card-bg: #434343;
+            --text-white: #fff;
+        }
+
+        /* Light theme variables */
+        :root[data-theme='light'] {
+            --primary-color: red;
+            --secondary-color: blue;
+            --bg-primary: #f5f5f5;
+            --bg-secondary: #e0e0e0;
+            --text-primary: #222;
+            --text-secondary: #555;
+            --card-bg: #fff;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            padding: 12px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 12px;
+            margin-top: 12px;
+            border-radius: 12px;
+            transition: background-color 0.3s, color 0.3s;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+
+
+        p {
+            color: var(--text-secondary);
+            transition: color 0.3s;
+        }
+
+        .theme-btn {
+            background-color: var(--card-bg);
+            color: var(--text-primary);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .theme-btn:hover {
+            opacity: 0.9;
+        }
+
+        header {
+            display: flex;
+            justify-content: flex-end;
+            padding: 12px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            color: #fff;
+            font-size: 12px;
+            margin-top: 8px;
+            background-color: var(--primary-color);
+        }
+
+        .theme-btn {
+            background-color: var(--primary-color);
+            color: var(--text-white);
+        }
+
+        .theme-btn:hover {
+            background-color: var(--secondary-color);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <button class="theme-btn">Light Mode</button>
+    </header>
+
+    <div class="carts">
+        <div class="card">
+            <h2>Card Title</h2>
+            <p>This is a sample card description.</p>
+        </div>
+        <div class="card">
+            <h2>Card Title</h2>
+            <p>This is a sample card description.</p>
+        </div>
+        <div class="card">
+            <h2>Card Title</h2>
+            <p>This is a sample card description.</p>
+            <div class="tag" style="background-color: var(--primary-color);">tag here</div>
+        </div>
+    </div>
+
+    <script>
+
+
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const themeBtn = document.querySelector('.theme-btn')
+            if (!themeBtn) {
+                return
+            }
+
+            const saveTheme = localStorage.getItem('theme') || 'dark'
+            const root = document.documentElement;
+
+            root.setAttribute('data-theme', saveTheme)
+
+
+            function toggleTheme() {
+                currentTheme = root.getAttribute('data-theme')
+
+                if (currentTheme === 'dark') {
+                    root.setAttribute('data-theme', 'light')
+                    localStorage.setItem('theme', 'light')
+                    themeBtn.textContent = 'back dark'
+                }
+                else {
+                    root.setAttribute('data-theme', 'dark')
+                    localStorage.setItem('theme', 'dark')
+                    themeBtn.textContent = 'back light'
+                }
+            }
+
+            themeBtn.addEventListener('click', toggleTheme)
+        })
+
+
+
+        //    // Get the theme toggle button
+        //     const themeToggle = document.querySelector('.theme-toggle');
+        //     // Check for saved theme preference or default to dark
+        //     const currentTheme = localStorage.getItem('theme') || 'dark';
+        //     // Set the initial theme
+        //     document.documentElement.setAttribute('data-theme', currentTheme);
+
+
+        //     // Toggle theme function
+        //     function toggleTheme() {
+        //         const root = document.documentElement;
+        //         const currentTheme = document.documentElement.getAttribute('data-theme');
+
+        //         if (currentTheme === 'dark') {
+        //             root.setAttribute('data-theme', 'light');
+        //             localStorage.setItem('theme', 'light');
+        //             themeToggle.innerText = 'Dark'
+        //         } else {
+        //             root.setAttribute('data-theme', 'dark');
+        //             localStorage.setItem('theme', 'dark');
+        //             themeToggle.innerText = 'Light'
+        //         }
+        //     }
+
+        //     // Add click event to theme toggle button
+        //     themeToggle.addEventListener('click', toggleTheme);
+
+
+
+
+    </script>
+</body>
+
+</html>

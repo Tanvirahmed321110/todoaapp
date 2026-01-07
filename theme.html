@@ -13,13 +13,32 @@
             --bg-secondary: #072736;
             --header-bg: #18495f;
             --card-bg: #2e2d2d;
+            --card-bg: linear-gradient(135deg, #2e2d2d 0%, #085edf 50%, #2e2d2d 100%);
             --border-primary: #0d6dfd8c;
             --border-secondary: #062736;
             --text-primary: #f8f9fa;
             --text-secondary: #adb5bd;
             --hover-color: #085edf;
             --shadow: rgba(0, 0, 0, 0.3);
+            --white: #fff;
         }
+
+        /* Light theme variables */
+        :root[data-theme='light'] {
+            --primary-color: #0d6efd;
+            --bg-primary: #f8f9fa;
+            --bg-secondary: #e9ecef;
+            --header-bg: #dee2e6;
+            --card-bg: #f8e9e9;
+            --card-bg: linear-gradient(135deg, #fae3e3 0%, #0d6dfd15 50%, #ffffff 100%);
+            --border-primary: #0d6efd;
+            --border-secondary: #ced4da;
+            --text-primary: #505357;
+            --text-secondary: #6c757d;
+            --hover-color: #0b5ed7;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
 
         * {
             box-sizing: border-box;
@@ -29,7 +48,10 @@
         }
 
         body {
-            background-color: var(--bg-primary);
+            background: linear-gradient(to right, var(--bg-primary), var(--bg-secondary), var(--bg-primary) 12%);
+            background-repeat: no-repeat;
+            background-size: cover;
+            height: 100dvh;
             color: var(--text-primary);
         }
 
@@ -45,6 +67,7 @@
             font-weight: 600;
             letter-spacing: .2px;
             box-shadow: var(--shadow);
+            border: 2px solid var(--border-primary);
         }
 
         .btn:hover {
@@ -58,26 +81,32 @@
 
         .btn-primary {
             background-color: var(--primary-color);
-            color: var(--text-primary);
+            color: var(--white);
         }
 
         input {
-            padding: 10px 12px;
+            padding: 12px 16px;
             border-radius: 22px;
             background-color: var(--bg-primary);
             border: none;
             outline: none;
-            border: 1px solid var(--border-primary);
+            border: 2px solid var(--border-primary);
             color: var(--text-primary);
+            transition: width .2s ease;
+            width: 100%;
         }
 
         input::placeholder {
             color: var(--text-secondary);
         }
 
+        input:focus {
+            width: 110%;
+        }
+
         header {
             padding: 12px 0;
-            background-color: var(--bg-secondary);
+            background: linear-gradient(to right, rgba(52, 52, 250, 0.219), rgba(166, 175, 136, 0.445), rgba(52, 52, 250, 0.473));
             border-bottom: 1px solid var(--border-primary);
         }
 
@@ -96,15 +125,22 @@
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 1rem;
-            margin-top: 24px;
+            margin-top: 40px;
         }
 
         .items .card {
             padding: 16px;
             border-radius: 12px;
-            background-color: var(--card-bg);
+            background: var(--card-bg);
             border: 1px solid var(--border-secondary);
             position: relative;
+            transition: .2s ease;
+            outline: 2px solid var(--border-primary);
+            border: 4px solid var(--bg-primary);
+        }
+
+        .items .card:hover {
+            transform: scale(.98);
         }
 
         .items .card .ribbon {
@@ -116,7 +152,7 @@
             padding: 3px 6px;
             border-radius: 4px;
             letter-spacing: .4px;
-            color: var(--text-primary);
+            color: var(--white);
         }
     </style>
 </head>
@@ -249,6 +285,81 @@
             </div>
         </div>
     </main>
+
+
+    <script>
+
+        // Get the theme toggle button
+        const themeToggle = document.querySelector('.theme-toggle');
+        // Check for saved theme preference or default to dark
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+        // Set the initial theme
+        document.documentElement.setAttribute('data-theme', currentTheme);
+
+
+        // Toggle theme function
+        function toggleTheme() {
+            const root = document.documentElement;
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+
+            if (currentTheme === 'dark') {
+                root.setAttribute('data-theme', 'light');
+                localStorage.setItem('theme', 'light');
+                themeToggle.innerText = 'Dark'
+            } else {
+                root.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeToggle.innerText = 'Light'
+            }
+        }
+
+
+
+        // Add click event to theme toggle button
+        themeToggle.addEventListener('click', toggleTheme);
+
+
+
+        // Optional: Add keyboard shortcut (Alt+T) to toggle theme
+        document.addEventListener('keydown', (e) => {
+            if (e.altKey && e.key === 't') {
+                toggleTheme();
+            }
+        });
+
+
+
+
+        //  document.addEventListener('DOMContentLoaded', () => {
+        //         const themeBtn = document.querySelector('.theme-btn')
+        //         if (!themeBtn) {
+        //             return
+        //         }
+
+        //         const saveTheme = localStorage.getItem('theme') || 'dark'
+        //         const root = document.documentElement;
+
+        //         root.setAttribute('data-theme', saveTheme)
+
+
+        //         function toggleTheme() {
+        //             currentTheme = root.getAttribute('data-theme')
+
+        //             if (currentTheme === 'dark') {
+        //                 root.setAttribute('data-theme', 'light')
+        //                 localStorage.setItem('theme', 'light')
+        //                 themeBtn.textContent = 'back dark'
+        //             }
+        //             else {
+        //                 root.setAttribute('data-theme', 'dark')
+        //                 localStorage.setItem('theme', 'dark')
+        //                 themeBtn.textContent = 'back light'
+        //             }
+        //         }
+
+        //         themeBtn.addEventListener('click', toggleTheme)
+        //     })
+    </script>
 </body>
 
 </html>
