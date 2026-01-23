@@ -7,58 +7,164 @@
     <title>Document</title>
 
     <style>
-        :root {
-            --bg-primary: #000;
-            --bg-secondary: #222;
-            --text-primary: #fff;
-            --text-secondary: #ccc;
-            --card-bg: #434343;
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
         }
 
         body {
-            background-color: var(--bg-primary);
-            color: var(--text-primary);
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
+            background-color: #181616;
+            color: #ddd;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 8px 12px;
+            border: 1px solid #444;
+            background-color: transparent;
+            outline: transparent;
+            cursor: pointer;
+            border-radius: 8px;
+            color: #eee;
+            background-color: #333;
+            font-size: inherit;
+        }
+
+        input,
+        textarea {
+            background-color: transparent;
+            border: 1px solid #333;
             padding: 12px;
+            border-radius: 8px;
+            color: #eee;
+            background-color: #333;
+            font-size: 17px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background-color: #19191d;
+            font-size: 22px;
+            padding: 12px;
+            border-bottom: 1px solid #37f05052;
+            color: white;
         }
 
         .card {
-            background-color: var(--card-bg);
             padding: 12px;
-            margin-top: 12px;
-            border-radius: 12px;
+            border-radius: 8px;
+            border: 1px solid #434343;
+            font-size: 16px;
+            color: #eee;
+            display: flex;
+            flex: 1;
         }
 
-        p {
-            color: var(--text-secondary);
+        .cards {
+            margin: 24px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        h3 {
+            margin-top: 32px;
+            font-size: 24px;
+        }
+
+        .popup {
+            padding: 12px 16px;
+            border-radius: 12px;
+            color: white;
+            margin-top: 12px;
+            position: fixed;
+            top: 0;
+            opacity: 0;
+            right: 0;
+            pointer-events: none;
+            transform: translateX(100%);
+            transition: all 0.4s linear;
+        }
+
+        .popup.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(0);
+        }
+
+        .popup.success {
+            background-color: #28a745;
+        }
+
+        .popup.failed {
+            background-color: #dc3545;
         }
     </style>
 </head>
 
 <body>
     <header>
-        <button class="theme-btn">Light</button>
+        <div class="container">Header Here</div>
+
+
     </header>
 
-    <div class="carts">
-        <div class="card">
-            <h2>Card Title</h2>
-            <p>This is a sample card description.</p>
+    <div class="container">
+        <h3>Cards Here</h3>
+        <div class="cards">
+            <div class="card">hi</div>
         </div>
-        <div class="card">
-            <h2>Card Title</h2>
-            <p>This is a sample card description.</p>
+        <div class="display container"></div>
+        <div class="form" style="padding: 12px;">
+            <textarea name="" id="" class="input"></textarea>
+            <div>
+                <button class="submit-btn">Submit </button>
+            </div>
         </div>
-        <div class="card">
-            <h2>Card Title</h2>
-            <p>This is a sample card description.</p>
-        </div>
+
+        <div class="popup"></div>
+
     </div>
 
-
     <script>
+        const btn = document.querySelector('.submit-btn')
+        const input = document.querySelector('.input')
+        const display = document.querySelector('.display')
+        const popup = document.querySelector('.popup')
+
+        function setValue() {
+            input.addEventListener('keyup', function () {
+                display.innerText = input.value
+            })
+        }
+        setValue()
+
+
+
+        btn.addEventListener('click', () => {
+
+            if (input.value.trim() === '') {
+                popup.textContent = '❌ Failed! Input is empty'
+                popup.className = 'popup failed active'
+            } else {
+                popup.textContent = '✅ Success! Submitted'
+                popup.className = 'popup success active'
+                input.value = ''
+            }
+
+            // hide with animation
+            setTimeout(() => {
+                popup.classList.remove('active')
+            }, 3000)
+        })
+
 
     </script>
 </body>

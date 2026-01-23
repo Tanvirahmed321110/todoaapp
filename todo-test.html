@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo Test</title>
+
+    <style>
+        :root {
+            /* Backgrounds */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f6f7fb;
+            --bg-elevated: #ffffff;
+
+            /* Primary */
+            --primary-color: #5151E7;
+            --primary-hover: #6464ff;
+            --primary-active: #3d3dbf;
+
+            /* Buttons */
+            --btn-primary-bg: #5151E7;
+            --btn-primary-text: #ffffff;
+            --btn-secondary-bg: #e8eaf3;
+            --btn-secondary-text: #1f2432;
+
+            /* Text */
+            --text-primary: #1f2432;
+            --text-secondary: #4b5162;
+            --text-muted: #7a8094;
+
+            /* Borders & Dividers */
+            --border-color: #e1e4ef;
+            --divider-color: #eceff6;
+
+            /* Inputs */
+            --input-bg: #ffffff;
+            --input-border: #d6d9e6;
+            --input-focus: #5151E7;
+            --input-placeholder: #9aa0b4;
+
+            /* Status Colors */
+            --success: #1fa971;
+            --warning: #e6b800;
+            --error: #d64545;
+            --info: #2d7dd2;
+
+            /* Shadows */
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.12);
+
+            /* Overlay */
+            --overlay-bg: rgba(0, 0, 0, 0.4);
+
+            /* Radius */
+            --radius-sm: 8px;
+
+            /* Font Sizes */
+            --fs-sm: 16px;
+            --fs-md: 18px;
+        }
+
+
+
+        [data-theme="dark"] {
+            /* Backgrounds */
+            --bg-primary: #0f1115;
+            --bg-secondary: #151922;
+            --bg-elevated: #1c2230;
+
+
+
+            /* Buttons */
+            --btn-primary-text: #fff;
+            --btn-secondary-bg: #32384b;
+            --btn-secondary-text: #ffffff;
+
+            /* Text */
+            --text-primary: #ffffff;
+            --text-secondary: #b3b8c5;
+            --text-muted: #8a90a2;
+
+            /* Borders */
+            --border-color: #262b3a;
+            --divider-color: #1f2432;
+
+            /* Inputs */
+            --input-bg: #151922;
+            --input-border: #2c3246;
+            --input-placeholder: #7a8094;
+
+            /* Shadows */
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.6);
+
+            /* Overlay */
+            --overlay-bg: rgba(0, 0, 0, 0.6);
+        }
+
+
+
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            font-size: 1rem;
+            font-family: sans-serif;
+            line-height: 1.4;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-secondary);
+        }
+
+
+        /* button */
+        .btn {
+            padding: 8px 14px;
+            outline: none;
+            font-size: var(--fs-sm);
+            font-weight: 600;
+            line-height: inherit;
+            transition: .2s ease;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: scale(.98);
+        }
+
+        .btn:focus,
+        .btn:active {
+            animation: ro .5s ease;
+        }
+
+
+
+        .btn-secondary {
+            background-color: var(--btn-secondary-bg);
+            color: var(--text-secondary);
+        }
+
+        .btn-primary {
+            background-color: var(--btn-primary-bg);
+            color: var(--text-secondary);
+            color: var(--btn-primary-text);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        @keyframes ro {
+
+            0%,
+            100% {
+                transform: rotate(0);
+            }
+
+            50% {
+                transform: rotate(-4deg);
+            }
+
+            80% {
+                transform: rotate(4deg);
+            }
+        }
+
+
+
+
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .card-sm {
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            background-color: var(--bg-elevated);
+            border: 1px solid var(--input-border);
+        }
+
+        .card-title-sm {
+            font-size: 16px;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        header {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        h1 {
+            position: relative;
+            font-size: 24px;
+            font-weight: 700;
+            word-spacing: 2px;
+            color: var(--text-primary);
+        }
+
+        h2 {
+            font-size: 20px;
+            color: var(--text-primary);
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -10px;
+            width: 8px;
+            height: 8px;
+            background-color: var(--primary-active);
+            animation: allrotate 3s linear infinite backwards;
+        }
+
+        .square {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 8px;
+            height: 8px;
+            background-color: var(--primary-active);
+            animation: allrotate 5s ease infinite backwards;
+        }
+
+        .star svg {
+            animation: rotatePulse 2s linear infinite;
+            transform-origin: center center;
+            position: absolute;
+            z-index: 1;
+            opacity: .2;
+            transform: translate(-50%, -50%);
+            left: 50%;
+            top: 50%;
+            transform-origin: center center;
+        }
+
+
+        .input {
+            padding: 8px 12px;
+            border-radius: 4px;
+            background-color: var(--bg-elevated);
+            outline: none;
+            font-family: inherit;
+            border: none;
+            min-width: 300px;
+            color: inherit;
+            width: 100%;
+            border: 1px solid var(--border-color);
+        }
+
+        @keyframes allrotate {
+            0% {
+                transform: rotate(0deg) scale(1);
+                background-color: var(--primary-active);
+            }
+
+            50% {
+                background-color: var(--success);
+                transform: rotate(360deg) scale(1.1);
+            }
+
+            100% {
+                transform: rotate(360deg) scale(1);
+                background-color: var(--primary-active);
+            }
+        }
+
+        @keyframes rotatePulse {
+            0% {
+                transform: rotate(0deg) scale(1.5);
+                opacity: .2;
+            }
+
+            50% {
+                transform: rotate(180deg) scale(2);
+                opacity: .1;
+            }
+
+            100% {
+                transform: rotate(360deg) scale(1.5);
+                opacity: .2;
+            }
+        }
+
+        button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+
+        .todo-wrap {
+            margin: 40px 0;
+            display: flex;
+            align-items: stretch;
+            gap: 40px;
+        }
+
+        .todo-wrap .todo-items {
+            flex: 1;
+            padding: 16px;
+            background-color: var(--bg-secondary);
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .todo-wrap .todo-form {
+            position: relative;
+        }
+
+        .todo-wrap form {
+            max-width: 340px;
+            padding: 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .todo-wrap .todo-form .star svg {
+            animation: floatAllRandom 10s linear infinite;
+        }
+
+        .card-sm.item {
+            flex: 0 0 calc(33.3333% - 11px);
+            max-width: calc(33.3333% - 11px);
+        }
+
+        .btns .item {
+            background-color: var(--text-muted);
+            width: 30px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            border-radius: 4px;
+        }
+
+        .popup {
+            position: fixed;
+            top: 12px;
+            right: 12px;
+
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+
+            background-color: var(--input-border);
+
+            opacity: 0;
+            pointer-events: none;
+            transform: translateX(100%);
+
+            transition: transform 0.5s ease, opacity 0.5s ease;
+            font-weight: 500;
+        }
+
+        .popup.active {
+            transform: translateX(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .popup.success {
+            background-color: var(--success);
+            color: var(--text-primary);
+        }
+
+        .popup.danger {
+            background-color: rgb(223, 3, 3);
+            color: #fff;
+        }
+
+        @keyframes floatAllRandom {
+            0% {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+
+            20% {
+                transform: translate(calc(-50% - 105px), calc(-50% - 60px)) rotate(-122deg);
+            }
+
+            40% {
+                transform: translate(calc(-50% + 105px), calc(-50% + 100px)) rotate(112deg);
+            }
+
+            60% {
+                transform: translate(calc(-50% - 110px), calc(-50% + 85px)) rotate(-120deg);
+                z-index: -1;
+            }
+
+            80% {
+                transform: translate(calc(-50% + 100px), calc(-50% - 70px)) rotate(118deg);
+            }
+
+            100% {
+                transform: translate(-50%, -50%) rotate(-90deg);
+            }
+        }
+
+        .card-sm {
+            position: relative;
+            padding: 16px;
+        }
+
+        .editing {
+            border: 1px solid var(--warning);
+        }
+
+        .updated::after {
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: red;
+        }
+
+        .editing .time {
+            border: 1px solid var(--warning);
+        }
+
+        .time {
+            position: absolute;
+            right: -1px;
+            top: -1px;
+            font-size: 10px;
+            padding: 4px 8px;
+            border-radius: 4px 10px;
+            font-weight: 500;
+            color: var(--primary-hover);
+            border: 1px solid var(--input-border);
+        }
+
+
+        /* delete button */
+        .delete-btn {
+            background-color: red;
+            color: white;
+            font-size: 14px;
+            padding: 6px 12px;
+        }
+
+        /* update button */
+        .update-btn {
+            background-color: var(--primary-color);
+            color: var(--text-primary);
+            font-size: 14px;
+            padding: 6px 12px;
+        }
+
+        .btn-wrap {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            justify-content: end;
+            flex: 1;
+            margin-top: 16px;
+        }
+
+        /* Save Button - Green */
+        .save-btn {
+            background-color: #28a745;
+            /* Green */
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <div class="wrap" style="display: flex; justify-content: space-between;align-items: center;">
+                <h1>TODO APP</h1>
+                <button class="btn btn-secondary theme-btn">Light</button>
+            </div>
+        </div>
+    </header>
+
+
+    <main>
+        <section>
+            <div class="container">
+                <div class="todo-wrap">
+                    <!--================|| To Do Form ||===============-->
+                    <div class="todo-form">
+                        <!-- icon star -->
+                        <div class="star">
+                            <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 
+                                   4.42 3 7.5 3c1.74 0 3.41 0.81 4.5 2.09C13.09 3.81 
+                                   14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 
+                                   6.86-8.55 11.54L12 21.35z" />
+                            </svg>
+
+
+                        </div>
+                        <form action="#">
+                            <div class="square"></div>
+                            <h2>New Task +</h2>
+                            <div style="display: flex;flex-direction: column;gap: 16px; margin-top: 20px;">
+                                <div>
+                                    <input class="input name" type="text" placeholder="task name" name="name">
+                                </div>
+                                <div>
+                                    <textarea class="input desc" name="" placeholder="task desc" id=""></textarea>
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 20px;">
+                                <button class="btn btn-primary" style="width: 100%;">Submit</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!--================|| To Do Items ||===============-->
+                    <div class="todo-items" style="display: flex;flex-direction: column;">
+                        <!-- icon star -->
+                        <div class="star">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z" />
+                            </svg>
+
+                        </div>
+
+                        <div style="display: flex;justify-content: space-between;">
+                            <h3 style="color: var(--text-primary);font-size: 20px;">Task Items <span
+                                    style="font-size: 12px;color: var(--primary-hover);display: inline-block;padding-left: 4px;">00</span>
+                            </h3>
+
+                            <div class="btns" style="display: flex ;gap: 8px;;">
+                                <button class="active item">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <rect x="3" y="4" width="18" height="3" rx="1.5" fill="currentColor" />
+                                        <rect x="3" y="10.5" width="18" height="3" rx="1.5" fill="currentColor" />
+                                        <rect x="3" y="17" width="18" height="3" rx="1.5" fill="currentColor" />
+                                    </svg>
+                                </button>
+                                <button class="item">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <rect x="3" y="3" width="7" height="7" rx="2" fill="currentColor" />
+                                        <rect x="14" y="3" width="7" height="7" rx="2" fill="currentColor" />
+                                        <rect x="3" y="14" width="7" height="7" rx="2" fill="currentColor" />
+                                        <rect x="14" y="14" width="7" height="7" rx="2" fill="currentColor" />
+                                    </svg>
+
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="items" style="display: flex;gap:16px;flex-wrap: wrap; margin-top: 32px;flex: 1;">
+
+                            <!-- single item -->
+                            <div class="card-sm item">
+                                <div class="time">22 jan 2024</div>
+                                <div class="card-title-sm">Card Title Here</div>
+                                <div class="desc">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ea provident
+                                    quae sint!</div>
+
+                                <div class="btn-wrap">
+                                    <button class="update-btn btn">Update</button>
+                                    <button class="delete-btn btn">Delete</button>
+                                </div>
+                            </div>
+                            <!-- single item -->
+                            <div class="card-sm item">
+                                <div class="card-title-sm">Card Title Here</div>
+                                <div class="desc">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ea provident
+                                    quae sint!</div>
+                            </div>
+                            <!-- single item -->
+                            <div class="card-sm item">
+                                <div class="card-title-sm">Card Title Here</div>
+                                <div class="desc">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ea provident
+                                    quae sint!</div>
+                            </div>
+                            <!-- single item -->
+                            <div class="card-sm item">
+                                <div class="card-title-sm">Card Title Here</div>
+                                <div class="desc">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ea provident
+                                    quae sint!</div>
+                            </div>
+                            <!-- single item -->
+                            <div class="card-sm item">
+                                <div class="card-title-sm">Card Title Here</div>
+                                <div class="desc">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ea provident
+                                    quae sint!</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="popup ">Hii</div>
+
+    <script>
+        const form = document.querySelector('form')
+        const taskName = form.querySelector('.name')
+        const taskDesc = form.querySelector('.desc')
+        const submitBtn = form.querySelector('.btn')
+        const popup = document.querySelector('.popup')
+
+        const cardWrapper = document.querySelector('.items')
+        // clear all static cards
+        cardWrapper.textContent = ''
+
+
+        // event when click button 
+        submitBtn.addEventListener('click', function (e) {
+            e.preventDefault()
+            getInputValue(taskName, taskDesc)
+
+            // disabled for 3.5second
+            submitBtn.setAttribute('disabled', true)
+            setTimeout(() => {
+                submitBtn.removeAttribute('disabled')
+            }, 3500);
+        })
+
+
+
+        let editingCard = null
+
+        // get input
+        function getInputValue(name, desc) {
+            const nameValue = name.value
+            const descValue = desc.value
+
+            if (nameValue.trim() === '' || descValue.trim() === '') {
+                popupMessage('😒 Please fill name and desc', 'danger')
+                return
+            }
+
+            // if we are editing an existing card
+            if (editingCard) {
+                updateCard(editingCard, nameValue, descValue)
+                popupMessage('✅ Task Updated', 'success')
+                editingCard = null
+            }
+            else {
+                setCard(nameValue, descValue)
+                popupMessage('✔ Task Added', 'success')
+            }
+
+            // reset form
+            taskName.value = ''
+            taskDesc.value = ''
+        }
+
+
+
+        // set card
+        function setCard(name, desc) {
+            // create card
+            const card = document.createElement('div')
+            card.className = 'item card-sm'
+
+            // create card name
+            const cardTitle = document.createElement('h3')
+            cardTitle.classList.add('card-title-sm')
+            cardTitle.innerText = name;
+            card.append(cardTitle)
+
+            // create card name
+            const cardDesc = document.createElement('p')
+            cardDesc.classList.add('desc')
+            cardDesc.innerText = desc;
+            card.append(cardDesc)
+
+            // button wrapper
+            const btnWrap = document.createElement('div')
+            btnWrap.classList.add('btn-wrap')
+            card.appendChild(btnWrap)
+
+
+            // update button
+            const updateBtn = document.createElement('button')
+            updateBtn.className = 'update-btn btn'
+            updateBtn.innerText = 'Update'
+            btnWrap.append(updateBtn)
+
+            // update button
+            const deleteBtn = document.createElement('button')
+            deleteBtn.className = 'delete-btn btn'
+            deleteBtn.innerText = 'Delete'
+            btnWrap.append(deleteBtn)
+
+            // time
+            const cardTime = document.createElement('small')
+            cardTime.classList.add('time')
+            cardTime.innerText = getCurrentTime()
+            card.append(cardTime)
+
+            cardWrapper.append(card)
+        }
+
+
+
+        // get time
+        function getCurrentTime() {
+            const now = new Date()
+
+            const date = now.toLocaleTimeString()
+            return date
+        }
+
+
+        // handle card button or delete
+        cardWrapper.addEventListener('click', function (e) {
+            if (e.target.classList.contains('delete-btn')) {
+                handleDelete(e.target)
+            }
+            if (e.target.classList.contains('update-btn')) {
+                handleUpdate(e.target)
+            }
+
+        })
+
+
+        // delete handler
+        function handleDelete(btn) {
+            const card = btn.closest('.card-sm')
+            setTimeout(() => {
+                card.remove()
+            }, 500);
+
+            popupMessage('Delete Successfully', 'danger')
+        }
+
+
+        // update handler
+        function handleUpdate(btn) {
+            const card = btn.closest('.card-sm')
+
+            const title = card.querySelector('.card-title-sm').innerText
+            const desc = card.querySelector('.desc').innerText
+
+            taskName.value = title
+            taskDesc.value = desc
+
+            card.classList.add('editing')
+            submitBtn.innerText = 'Save'
+            submitBtn.classList.add('save-btn')
+
+            editingCard = card  // mark this card as editing
+            popupMessage('✏ Edit mode enabled', 'success')
+        }
+
+
+        // update card content
+        function updateCard(card, name, desc) {
+            card.querySelector('.card-title-sm').innerText = name
+            card.querySelector('.desc').innerText = desc
+            card.querySelector('.time').innerText = getCurrentTime()
+
+            submitBtn.classList.remove('save-btn')
+            submitBtn.innerText = 'Submit '
+            card.classList.remove('editing')
+            card.classList.add('updated')
+        }
+        // popup message
+        function popupMessage(message, type) {
+            popup.innerHTML = message
+            popup.className = `popup ${type} active`
+
+            setTimeout(() => {
+                popup.classList.remove('active')
+            }, 3500)
+        }
+
+
+
+
+
+
+
+
+        // ================ Theme Code Start Here ===============
+        const themeBtn = document.querySelector('.theme-btn');
+
+        // Set default theme (saved or dark)
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        localStorage.setItem('theme', currentTheme)
+
+        // Toggle theme function
+        function toggleTheme() {
+            const root = document.documentElement;
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+
+            if (currentTheme === 'dark') {
+                console.log(currentTheme)
+                root.setAttribute('data-theme', 'light')
+                localStorage.setItem('theme', 'light')
+                themeBtn.innerText = 'Dark'
+            } else {
+                root.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeBtn.innerText = 'Light'
+            }
+        }
+
+
+        // Add click event to theme toggle button
+        themeBtn.addEventListener('click', toggleTheme);
+
+
+    </script>
+</body>
+
+</html>
